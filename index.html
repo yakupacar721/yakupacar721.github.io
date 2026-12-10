@@ -197,12 +197,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
           <li>Windows 7 32-bit dahil eski bilgisayarlarda çalışır</li>
         </ul>
         <div class="dl">
-          <a class="main" data-match="^GhostManager.*Windows10.*\.zip$" href="#">
+          <a class="main" data-match="^GhostManager(?!.*Windows7).*\.(exe|zip)$" href="#">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10 4.5v7H3zM11 4.4 21 3v8.5H11zM3 12.5h7v7l-7-1zM11 12.5h10V21l-10-1.4z"/></svg>
-            <span class="t">Windows 10 / 11<small>Kurulum paketi (.zip)</small></span></a>
-          <a class="alt" data-match="^GhostManager.*Windows7.*\.zip$" href="#">
+            <span class="t">Windows 10 / 11<small>Kurulum dosyası (.exe)</small></span></a>
+          <a class="alt" data-match="^GhostManager.*Windows7.*\.(exe|zip)$" href="#">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10 4.5v7H3zM11 4.4 21 3v8.5H11zM3 12.5h7v7l-7-1zM11 12.5h10V21l-10-1.4z"/></svg>
-            <span class="t">Windows 7<small>32-bit (.zip)</small></span></a>
+            <span class="t">Windows 7<small>32-bit kurulum (.exe)</small></span></a>
           <a class="alt" data-match="^GhostManager.*\.apk$" href="#">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.5 19.4 6.4a.4.4 0 0 0-.7-.4L16.9 9.1A11 11 0 0 0 12 8c-1.8 0-3.4.4-4.9 1.1L5.3 6a.4.4 0 0 0-.7.4l1.8 3.1A10 10 0 0 0 1 17.5h22a10 10 0 0 0-5.4-8zM7 15a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
             <span class="t">Android<small>.apk</small></span></a>
@@ -314,7 +314,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="howto">
       <div class="step rv"><div class="n">1</div><h3>İndir</h3><p>Cihazına uygun butona dokun. Her zaman en güncel sürüm iner.</p></div>
       <div class="step rv"><div class="n">2</div><h3>İzin ver</h3><p><b>Android:</b> APK'yı açınca çıkan uyarıda “Bu kaynaktan yüklemeye izin ver” seçeneğini aç. <b>Windows:</b> SmartScreen çıkarsa “Ek bilgi → Yine de çalıştır”.</p></div>
-      <div class="step rv"><div class="n">3</div><h3>Kur ve kullan</h3><p>Windows paketinde .zip dosyasını klasöre çıkarıp içindeki kurulumu çalıştır. Güncelleme için aynı butondan yeni sürümü indirip üzerine kurman yeterli.</p></div>
+      <div class="step rv"><div class="n">3</div><h3>Kur ve kullan</h3><p>Kurulum birkaç saniye sürer. Güncelleme için aynı butondan yeni sürümü indirip üzerine kurman yeterli.</p></div>
     </div>
   </section>
 </main>
