@@ -197,10 +197,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
           <li>Windows 7 32-bit dahil eski bilgisayarlarda çalışır</li>
         </ul>
         <div class="dl">
-          <a class="main" data-file="GhostManager-Setup.exe" href="#">
+          <a class="main" data-match="^GhostManager.*Windows10.*\.zip$" href="#">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10 4.5v7H3zM11 4.4 21 3v8.5H11zM3 12.5h7v7l-7-1zM11 12.5h10V21l-10-1.4z"/></svg>
-            <span class="t">Windows için indir<small>Kurulum dosyası (.exe)</small></span></a>
-          <a class="alt" data-file="GhostManager.apk" href="#">
+            <span class="t">Windows 10 / 11<small>Kurulum paketi (.zip)</small></span></a>
+          <a class="alt" data-match="^GhostManager.*Windows7.*\.zip$" href="#">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10 4.5v7H3zM11 4.4 21 3v8.5H11zM3 12.5h7v7l-7-1zM11 12.5h10V21l-10-1.4z"/></svg>
+            <span class="t">Windows 7<small>32-bit (.zip)</small></span></a>
+          <a class="alt" data-match="^GhostManager.*\.apk$" href="#">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.5 19.4 6.4a.4.4 0 0 0-.7-.4L16.9 9.1A11 11 0 0 0 12 8c-1.8 0-3.4.4-4.9 1.1L5.3 6a.4.4 0 0 0-.7.4l1.8 3.1A10 10 0 0 0 1 17.5h22a10 10 0 0 0-5.4-8zM7 15a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
             <span class="t">Android<small>.apk</small></span></a>
         </div>
@@ -231,7 +234,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <li>WhatsApp, e-posta ve diğer uygulamalarla paylaşım</li>
       </ul>
       <div class="dl">
-        <a class="main" data-file="Scanner.apk" href="#">
+        <a class="main" data-match="^Scanner.*\.apk$" href="#">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"/></svg>
           <span class="t">Android için indir<small>.apk</small></span></a>
       </div>
@@ -253,7 +256,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <li>ITRF / ED50 dönüşümü, nokta listesi içe/dışa aktarma</li>
       </ul>
       <div class="dl">
-        <a class="main" data-file="CADViewer.apk" href="#">
+        <a class="main" data-match="^CAD.*\.apk$" href="#">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"/></svg>
           <span class="t">Android için indir<small>.apk</small></span></a>
       </div>
@@ -275,7 +278,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <li>Sade, aile dostu tasarım</li>
       </ul>
       <div class="dl">
-        <a class="main" data-file="ForgetMeNot.apk" href="#">
+        <a class="main" data-match="^ForgetMeNot.*\.apk$" href="#">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"/></svg>
           <span class="t">Android için indir<small>.apk</small></span></a>
       </div>
@@ -297,7 +300,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="howto">
       <div class="step rv"><div class="n">1</div><h3>İndir</h3><p>Cihazına uygun butona dokun. Her zaman en güncel sürüm iner.</p></div>
       <div class="step rv"><div class="n">2</div><h3>İzin ver</h3><p><b>Android:</b> APK'yı açınca çıkan uyarıda “Bu kaynaktan yüklemeye izin ver” seçeneğini aç. <b>Windows:</b> SmartScreen çıkarsa “Ek bilgi → Yine de çalıştır”.</p></div>
-      <div class="step rv"><div class="n">3</div><h3>Kur ve kullan</h3><p>Kurulum birkaç saniye sürer. Güncelleme için aynı butondan yeni sürümü indirip üzerine kurman yeterli.</p></div>
+      <div class="step rv"><div class="n">3</div><h3>Kur ve kullan</h3><p>Windows paketinde .zip dosyasını klasöre çıkarıp içindeki kurulumu çalıştır. Güncelleme için aynı butondan yeni sürümü indirip üzerine kurman yeterli.</p></div>
     </div>
   </section>
 </main>
@@ -315,8 +318,29 @@ const GITHUB_USER = "yakupacar721";
 const REPO = "yakupacar721.github.io";
 /* ==================================================== */
 
-const base = `https://github.com/${GITHUB_USER}/${REPO}/releases/latest/download/`;
-document.querySelectorAll('[data-file]').forEach(a => { a.href = base + a.dataset.file; a.rel = "noopener"; });
+const RELEASES = `https://github.com/${GITHUB_USER}/${REPO}/releases/latest`;
+const fmtSize = b => b > 1048576 ? (b/1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b/1024)) + ' KB';
+const links = [...document.querySelectorAll('[data-match]')];
+links.forEach(a => { a.href = RELEASES; a.rel = "noopener"; });
+fetch(`https://api.github.com/repos/${GITHUB_USER}/${REPO}/releases/latest`)
+  .then(r => r.ok ? r.json() : null)
+  .then(rel => {
+    if (!rel) return;
+    const assets = rel.assets || [];
+    links.forEach(a => {
+      const asset = assets.find(x => new RegExp(a.dataset.match, 'i').test(x.name));
+      const small = a.querySelector('small');
+      if (asset) {
+        a.href = asset.browser_download_url;
+        if (small) small.textContent += ' · ' + fmtSize(asset.size);
+      } else {
+        a.removeAttribute('href');
+        a.style.opacity = .45; a.style.pointerEvents = 'none';
+        if (small) small.textContent = 'Yakında';
+      }
+    });
+  })
+  .catch(() => {});
 document.getElementById('y').textContent = new Date().getFullYear();
 document.getElementById('repo-link').innerHTML = `<a href="https://github.com/${GITHUB_USER}/${REPO}/releases" style="color:#9aa1b5">Tüm sürümler →</a>`;
 
